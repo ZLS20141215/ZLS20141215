@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>ZLS · 像素名片</title>
+  <!-- 引用像素字体 -->
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    /* ----- 全局像素化 ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Press Start 2P', 'Courier New', monospace !important;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #1a1a2e;
+      padding: 1.5rem;
+      color: #e0e0e0;
+      image-rendering: pixelated;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 660px;
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 16px;
+      padding: 2.5rem 2rem 2rem;
+      border: 2px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .profile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 1.8rem;
+    }
+
+    .avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 12px;
+      background: #0d47a1;
+      border: 2px solid #4fc3f7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #4fc3f7;
+      box-shadow: 4px 4px 0 #0a2a5e;
+      margin-bottom: 1rem;
+      letter-spacing: 2px;
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #4fc3f7;
+      text-shadow: 3px 3px 0 #0d47a1;
+      margin: 0;
+      letter-spacing: 2px;
+    }
+
+    .subhead {
+      font-size: 0.65rem;
+      color: #90caf9;
+      margin-top: 0.4rem;
+      letter-spacing: 3px;
+      border-bottom: 2px solid rgba(79, 195, 247, 0.2);
+      padding-bottom: 0.6rem;
+      width: 70%;
+      text-align: center;
+    }
+
+    /* ----- 邮箱区域 ----- */
+    .email-section {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      margin-top: 0.2rem;
+    }
+
+    .email-item {
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 12px;
+      padding: 0.6rem 1rem 0.8rem;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: background 0.2s;
+    }
+
+    .email-item:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .email-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.5rem;
+      font-weight: 500;
+      color: #90caf9;
+      letter-spacing: 1px;
+      margin-bottom: 0.3rem;
+    }
+
+    .email-label .tag {
+      background: rgba(79, 195, 247, 0.12);
+      padding: 0 10px;
+      border-radius: 4px;
+      font-size: 0.45rem;
+      color: #4fc3f7;
+      border: 1px solid rgba(79, 195, 247, 0.15);
+      line-height: 1.6;
+    }
+
+    .email-value {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 0.6rem 0.8rem;
+      border-radius: 8px;
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: all 0.2s ease;
+      cursor: pointer;
+      word-break: break-all;
+    }
+
+    .email-value:hover {
+      background: rgba(79, 195, 247, 0.12);
+      border-color: #4fc3f7;
+      box-shadow: 0 0 20px rgba(79, 195, 247, 0.05);
+    }
+
+    .email-value:active {
+      transform: scale(0.97);
+    }
+
+    /* ----- 社交方块 ----- */
+    .social-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.8rem;
+      margin-top: 1.8rem;
+    }
+
+    .social-block {
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 12px;
+      padding: 1.2rem 0.6rem;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: all 0.2s ease;
+      cursor: pointer;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 80px;
+      user-select: none;
+      color: #e0e0e0;
+    }
+
+    .social-block:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: #4fc3f7;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .social-block:active {
+      transform: scale(0.96);
+    }
+
+    .social-icon {
+      font-size: 2rem;
+      line-height: 1.2;
+      margin-bottom: 0.3rem;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+    }
+
+    .social-name {
+      font-weight: 600;
+      font-size: 0.7rem;
+      color: #e0e0e0;
+      letter-spacing: 2px;
+    }
+
+    .social-sub {
+      font-size: 0.45rem;
+      color: #90caf9;
+      opacity: 0.7;
+      margin-top: 0.2rem;
+      letter-spacing: 1px;
+    }
+
+    .bilibili .social-icon { color: #00a1d6; }
+    .bilibili:hover .social-icon { color: #66ccff; }
+
+    .qq .social-icon { color: #12b7f5; }
+    .qq:hover .social-icon { color: #66d4ff; }
+
+    /* ----- 复制提示 ----- */
+    .copied-tip {
+      position: fixed;
+      top: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: #0d47a1;
+      border: 1px solid #4fc3f7;
+      color: white;
+      padding: 0.6rem 1.5rem;
+      border-radius: 8px;
+      font-size: 0.6rem;
+      letter-spacing: 2px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 1000;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .copied-tip.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hint {
+      margin-top: 1.8rem;
+      font-size: 0.45rem;
+      color: #90caf9;
+      opacity: 0.5;
+      text-align: center;
+      letter-spacing: 2px;
+      border-top: 1px solid rgba(79, 195, 247, 0.08);
+      padding-top: 1.2rem;
+      width: 80%;
+    }
+
+    .hint i {
+      font-style: normal;
+      display: inline-block;
+      background: rgba(79, 195, 247, 0.04);
+      padding: 0.1rem 0.8rem;
+      border-radius: 4px;
+      font-size: 0.4rem;
+    }
+
+    /* ----- 响应式 ----- */
+    @media (max-width: 600px) {
+      .card { padding: 1.8rem 1.2rem 1.5rem; }
+      h1 { font-size: 1.3rem; }
+      .avatar { width: 64px; height: 64px; font-size: 1.6rem; }
+      .email-value { font-size: 0.65rem; padding: 0.5rem 0.4rem; }
+      .email-item { padding: 0.4rem 0.6rem 0.6rem; }
+      .social-block { min-height: 70px; padding: 0.8rem 0.4rem; }
+      .social-icon { font-size: 1.6rem; }
+      .social-name { font-size: 0.6rem; }
+      .copied-tip { font-size: 0.5rem; padding: 0.5rem 1rem; white-space: normal; max-width: 85%; text-align: center; }
+      .subhead { width: 80%; }
+    }
+
+    @media (max-width: 400px) {
+      .card { padding: 1rem 0.6rem; }
+      .email-value { font-size: 0.5rem; }
+      h1 { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" role="main" aria-label="个人社交名片">
+
+    <div class="profile">
+      <div class="avatar">ZLS</div>
+      <h1>ZLS 个人站</h1>
+      <div class="subhead">· 像素 · 联系 ·</div>
+    </div>
+
+    <!-- 双邮箱 -->
+    <div class="email-section">
+      <div class="email-item">
+        <div class="email-label">
+          <span>📧</span> 邮箱
+          <span class="tag">163</span>
+        </div>
+        <div class="email-value" data-email="zls20141215@163.com" role="button" tabindex="0">
+          zls20141215@163.com
+        </div>
+      </div>
+      <div class="email-item">
+        <div class="email-label">
+          <span>📧</span> 邮箱
+          <span class="tag">QQ</span>
+        </div>
+        <div class="email-value" data-email="zls20141215@qq.com" role="button" tabindex="0">
+          zls20141215@qq.com
+        </div>
+      </div>
+    </div>
+
+    <!-- 社交方块 -->
+    <div class="social-grid">
+      <a class="social-block bilibili" href="https://space.bilibili.com/3546745302682383" target="_blank" rel="noopener noreferrer" aria-label="ZLS的B站空间">
+        <div class="social-icon">▣</div>
+        <div class="social-name">B站</div>
+        <div class="social-sub">@郑某人ZLS20141215</div>
+      </a>
+
+      <div class="social-block qq" id="qqBlock" role="button" tabindex="0" aria-label="联系QQ">
+        <div class="social-icon">◆</div>
+        <div class="social-name">QQ</div>
+        <div class="social-sub">3970261016</div>
+      </div>
+    </div>
+
+    <div class="copied-tip" id="tip">✓ 已复制到剪贴板</div>
+
+    <div class="hint">
+      <i>点击邮箱复制 · B站直达 · QQ唤起应用</i>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const tipElement = document.getElementById('tip');
+      let timer = null;
+
+      function showTip(message) {
+        tipElement.textContent = message || '✓ 已复制到剪贴板';
+        if (timer) {
+          clearTimeout(timer);
+          timer = null;
+        }
+        tipElement.classList.add('show');
+        timer = setTimeout(() => {
+          tipElement.classList.remove('show');
+          timer = null;
+        }, 2500);
+      }
+
+      function fallbackCopy(text) {
+        const tempInput = document.createElement('input');
+        tempInput.setAttribute('value', text);
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'fixed';
+        tempInput.style.left = '-9999px';
+        tempInput.style.top = '-9999px';
+        document.body.appendChild(tempInput);
+        try {
+          tempInput.select();
+          tempInput.setSelectionRange(0, 99999);
+          const successful = document.execCommand('copy');
+          showTip(successful ? '✓ 已复制' : '复制失败');
+        } catch (err) {
+          showTip('复制失败');
+        } finally {
+          document.body.removeChild(tempInput);
+        }
+      }
+
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text)
+            .then(() => showTip(successMsg || '✓ 已复制'))
+            .catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      // ---- 邮箱复制 ----
+      document.querySelectorAll('.email-value[data-email]').forEach(el => {
+        const handler = () => {
+          const text = el.getAttribute('data-email') || el.textContent.trim();
+          copyText(text, '✓ 邮箱已复制');
+        };
+        el.addEventListener('click', handler);
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            handler();
+          }
+        });
+      });
+
+      // ---- QQ 多系统唤起 ----
+      const qqBlock = document.getElementById('qqBlock');
+      const QQ_NUMBER = '3970261016';
+      const FALLBACK_URL = `https://user.qzone.qq.com/${QQ_NUMBER}`;
+
+      const SCHEMES = {
+        android: `mqq://card/show_pslcard?src_type=internal&version=1&uin=${QQ_NUMBER}&card_type=person`,
+        ios: `mqq://card/show_pslcard?src_type=internal&version=1&uin=${QQ_NUMBER}&card_type=person`,
+        windows: `tencent://ntqq-open?subCmd=profile&action=openMiniBuddyProfile&actionParams={"uin":"${QQ_NUMBER}","sourceType":"QrCodeShareBuddyLink"}`,
+        mac: `tencent://ntqq-open?subCmd=profile&action=openMiniBuddyProfile&actionParams={"uin":"${QQ_NUMBER}","sourceType":"QrCodeShareBuddyLink"}`
+      };
+
+      function detectOS() {
+        const ua = navigator.userAgent;
+        if (/Android|Harmony/i.test(ua)) return 'android';
+        if (/iPhone|iPad|iPod/i.test(ua)) return 'ios';
+        if (/Windows/i.test(ua)) return 'windows';
+        if (/Macintosh|Mac OS X/i.test(ua)) return 'mac';
+        return null;
+      }
+
+      qqBlock.addEventListener('click', function(e) {
+        e.preventDefault();
+        const os = detectOS();
+        let scheme = null;
+
+        if (os === 'android') scheme = SCHEMES.android;
+        else if (os === 'ios') scheme = SCHEMES.ios;
+        else if (os === 'windows') scheme = SCHEMES.windows;
+        else if (os === 'mac') scheme = SCHEMES.mac;
+
+        if (!scheme) {
+          window.open(FALLBACK_URL, '_blank');
+          return;
+        }
+
+        const start = Date.now();
+        window.location.href = scheme;
+
+        setTimeout(() => {
+          if (Date.now() - start < 3000) {
+            window.open(FALLBACK_URL, '_blank');
+          }
+        }, 2500);
+      });
+
+      qqBlock.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          qqBlock.click();
+        }
+      });
+
+      console.log('✨ ZLS 像素名片已加载');
+    })();
+  </script>
+
+</body>
+</html>
